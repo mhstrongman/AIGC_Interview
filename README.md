@@ -20,6 +20,7 @@
     - [提示词学习](#提示词学习)
     - [官方教程](#官方教程)
     - [AIGC 应用开发](#aigc-应用开发)
+  - [2026 面试热点补充：Agent / MCP / Skills / 推理模型](#2026-面试热点补充agent--mcp--skills--推理模型)
   - [AI 基础(算法方向)](#ai-基础算法方向)
     - [GPT 论文](#gpt-论文)
     - [深度学习入门「口袋书」](#深度学习入门口袋书)
@@ -148,6 +149,31 @@ AIGC 算法方向前景争议不大，但是关于提示词工程师职业前景
 |[Phidata](https://github.com/phidatahq/phidata)|![GitHub Repo stars](https://badgen.net/github/stars/phidatahq/phidata)|Build AI Assistants with memory, knowledge and tools.|轻量灵活的Agents 开发框架|
 |[Agently](https://github.com/Maplemx/Agently)|![GitHub Repo stars](https://badgen.net/github/stars/Maplemx/Agently)|AI Agent Application Development Framework.|少量代码即可构建AI代理原生应用|
 |[ollama](https://github.com/ollama/ollama)|![GitHub Repo stars](https://badgen.net/github/stars/ollama/ollama)|Get up and running with Llama 3, Mistral, Gemma, and other large language models.|大模型私有化本地部署神器|
+
+## 2026 面试热点补充：Agent / MCP / Skills / 推理模型
+
+> 2026-08 更新。本仓库早期内容以 2023–2024 的提示词工程与 LangChain 为主；近两年岗位要求已明显转向 **Agent 工程**——面试官更关心你能否让模型"把活干完"，而不只是"写个好提示"。以下是当前高频考点与对应的学习资料。
+
+### 高频考点速查
+
+| 主题 | 面试常问 | 学习资料 |
+|------|----------|----------|
+| 推理模型与思考模式 | R1/GRPO 为什么能用纯 RL 激发推理？思考模式下提示怎么写？`reasoning_effort` 怎么选？ | [DeepSeek-R1 论文](https://arxiv.org/abs/2501.12948)、[DeepSeek V4 思考模式提示技巧](https://github.com/EmbraceAGI/awesome-chatgpt-zh/blob/main/docs/ChatGPT_prompts.md#deepseek-v4-思考模式提示技巧)、[OpenAI Reasoning best practices](https://platform.openai.com/docs/guides/reasoning-best-practices) |
+| MoE / MLA / 稀疏注意力 | DeepSeek-V3/V4 架构：MLA 如何压 KV 缓存？无辅助损失负载均衡？DSA 稀疏注意力如何支撑 1M 上下文？ | [DeepSeek 技术文章合集](https://github.com/EmbraceAGI/awesome-chatgpt-zh/blob/main/docs/OpenAI_articles.md#deepseek深度求索) |
+| Agent 设计 | ReAct / 规划-执行 / 反思循环；工具调用失败如何重试；上下文如何压缩（compaction）；子 Agent 何时拆分 | [Anthropic: Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)、[awesome-context-engineering](https://github.com/yzfly/awesome-context-engineering) |
+| MCP | MCP 与 Function Calling 的区别；stdio / Streamable HTTP 传输；2026-07-28 无状态规范改了什么；如何做鉴权 | [Awesome-MCP-ZH](https://github.com/yzfly/Awesome-MCP-ZH)、[MCP 规范 2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28) |
+| Agent Skills | SKILL.md 与渐进式披露；Skills 与 MCP、Prompt、RAG 的边界；如何评估技能质量与安全 | [agentskills.io](https://agentskills.io/)、[Claude Skills 指南](https://github.com/EmbraceAGI/awesome-chatgpt-zh/blob/main/docs/Claude_Skills.md) |
+| 编程智能体 / Harness | Claude Code、Codex、deepseek-harness 的架构；Hook / 沙箱 / 审批策略；SWE-bench 类评测 | [Coding Agents 指南](https://github.com/EmbraceAGI/awesome-chatgpt-zh/blob/main/docs/Coding_Agents.md)、[deepseek-harness 架构文档](https://github.com/deepseek-ai/deepseek-harness/blob/main/docs/architecture.zh.md) |
+| RAG 进阶 | 混合检索、重排、GraphRAG、长上下文 vs RAG 的取舍、评估指标（faithfulness / recall） | [LLM 开发 RAG 指南](https://github.com/EmbraceAGI/awesome-chatgpt-zh/blob/main/docs/LLM_RAG.md) |
+| 评测与可观测 | 如何给 Agent 做离线评测与线上追踪；LLM-as-judge 的坑；成本 / 延迟 / 缓存命中率 | [LMArena](https://lmarena.ai/)、[Artificial Analysis](https://artificialanalysis.ai/) |
+| 模型选型与成本 | 峰谷计费、上下文缓存、开源 vs 闭源、本地部署（vLLM / SGLang / llama.cpp）的硬件估算 | [DeepSeek 生态指南](https://github.com/EmbraceAGI/awesome-chatgpt-zh/blob/main/docs/DeepSeek.md)、[Models.dev](https://models.dev/) |
+
+### 准备建议
+
+1. **做一个能跑的 Agent 项目**：接一个真实 MCP 服务器、写一两个 Skill、加上评测脚本，比背八股更有说服力；用 DeepSeek-V4 或开源模型即可零成本完成。
+2. **读 2–3 篇技术报告**：DeepSeek-V3 / R1 / V4、Claude 的 Building effective agents，能讲清"为什么这样设计"。
+3. **关注协议与标准**：MCP、Agent Skills、A2A、AGENTS.md——2026 年大量岗位 JD 已直接点名。
+4. **提示词岗位仍在，但要求变了**：会写结构化提示（如 [LangGPT](https://github.com/langgptai/LangGPT)）只是入门，还要会做评测集、A/B 与成本优化。
 
 ## AI 基础(算法方向)
 * [一文读懂ChatGPT模型原理](https://zhuanlan.zhihu.com/p/589621442)
